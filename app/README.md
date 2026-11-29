@@ -20,6 +20,8 @@ npm run data:sync    # rebuild data from ../raw documents (Python 3 + python-doc
 
 `dist/` is a static site. Deep links such as `/projects/p2026-...` need the host to serve `index.html` for unknown paths. `public/_redirects` handles Netlify and `vercel.json` handles Vercel. For GitHub Pages, copy `dist/index.html` to `dist/404.html`.
 
+Production is https://instiwise.micepdev.com. The old `instiwise-project-hub.netlify.app` address belongs to a separate redirect-only Netlify site ([mixro/dit-project-hub-redirect](https://github.com/mixro/dit-project-hub-redirect)) that 301s every path to the new domain. Keep it live for at least a year.
+
 ## Structure
 
 ```

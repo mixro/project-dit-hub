@@ -13,6 +13,12 @@ Template:
 
 ---
 
+## 2026-11-29: Separate redirect-only site for the old Netlify address
+**Context:** Google still showed `instiwise-project-hub.netlify.app` for "instiwise projects". The old address was the default name of the same Netlify site that serves instiwise.micepdev.com; a host-specific `301!` rule in `_redirects` redirected it (verified working). Google keeps showing an old URL until it indexes the new one, but the user wanted the old address fully separated.
+**Decision:** New repo `mixro/dit-project-hub-redirect`: a static Netlify site that owns the old name and 301s every path (query kept) to the new domain, while still serving the Search Console and Bing verification files so the old property and the change of address stay active. The app site is renamed in Netlify (steps in that repo's README). The host rule stays in this repo's `_redirects` as a safety net. `public/mySitemap.txt` removed (duplicate of `sitemap.xml`, already removed from Search Console).
+**Alternatives:** Keep the single-site setup (works, but the old host stays tied to every app deploy). Netlify domain alias (rejected: same coupling).
+**Consequences:** Old-domain behaviour no longer depends on app deploys. Keep the redirect site live for at least a year; never block it in robots.txt.
+
 ## 2026-11-28: Animated circuit board behind the home hero
 **Context:** The user asked for a professional, on-theme animation on the home page.
 **Decision:** `app/src/components/HeroCircuit.tsx`: an inline SVG circuit board (copper traces with 45° bends, vias, two chips) behind the hero. Signal pulses run from the edges toward the search and light a solder pad on arrival (7 s cycles, staggered). Hero content rises in on load and "solve?" gets a trace-style underline ending in a pad. Pure SVG + CSS, colour from `--accent` (both themes), no solder yellow (reserved for search highlights). Resting styles are the final state, so the existing `prefers-reduced-motion` rule leaves a still board. `body` gets `overflow-x: clip` so the 100vw board never causes sideways scrolling.
