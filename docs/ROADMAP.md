@@ -31,6 +31,7 @@ Status key: ✅ done · 🔜 next · 💭 later · ❓ waiting on a decision
 - ❓ Confirm "Project Titles 2019–2023" (300 titles) is a record of real past projects, not a themed idea list
 - 🔜 Rules for software titles: COE 64% and unassigned 55% unclassified (UDSM, ICT, COE lists)
 
+- ✅ 2026-12-02: Installable web app with an install banner on phones and tablets; no blue tap highlight
 - ✅ 2026-12-02: Apple-style UI refresh and better light mode (`docs/design/UI_REFRESH_PLAN.md`); Auto theme by default; phone tab bar no longer drops on the Problems page
 - 🔜 Fix "Other titles from the same student" for the supervisor-grouped MUST 2026/27 list (pipeline linking rows that are not one student; one project showed 21)
 
