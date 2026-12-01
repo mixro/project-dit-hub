@@ -13,6 +13,12 @@ Template:
 
 ---
 
+## 2026-12-02: Install banner on phones and tablets (installable web app), no tap highlight
+**Context:** User asked for a small banner, "Keep INSTiWISE on your screen", with Install app and dismiss, shown only on phones and tablets and gone once installed; and no blue flash when tapping text, icons or buttons.
+**Decision:** Make the site an installable web app: `public/manifest.webmanifest`, icons in `public/icons/`, a minimal service worker `public/sw.js` (network-first for pages, last page as offline fallback; data files are not cached). `src/lib/install.ts` catches the browser's install offer at start-up and tracks state; `components/InstallBanner.tsx` sits above the top bar. Android/Chrome: Install opens the system dialog. iPhone/iPad and browsers with no install offer: Install shows the steps (Share, then Add to Home Screen). Hidden on desktop, inside the installed app, after install (`appinstalled`, `getInstalledRelatedApps`), and for 30 days after dismiss (`hub.install.dismissed.v1`). Tap highlight removed with `-webkit-tap-highlight-color: transparent`, no text selection on controls, and focus rings only for keyboard (`:focus-visible`).
+**Alternatives:** A full offline cache of the data (rejected for now: data changes on rebuild, and stale results would mislead). A floating bottom sheet (rejected: covers the tab bar).
+**Consequences:** About 1.5 KB gzipped. New analytics events `install_banner_shown`, `install_clicked`, `install_result`, `install_dismissed`. Netlify headers for `sw.js` and the manifest in `netlify.toml`. A browser cannot always tell that the app is installed when you visit in the browser later (iOS never can), so dismiss remains the fallback.
+
 ## 2026-12-02: Apple-style UI refresh, better light mode, Auto theme, phone tab bar fix
 **Context:** light mode looked unfinished (white cards on near-white, borders everywhere, underlined green links on every row). On phones the bottom tab bar dropped about 25 px below the screen on the Problems page only; an earlier fix (`body { overflow-x: clip }`) did not stop it.
 **Decision:** implement `docs/design/UI_REFRESH_PLAN.md`. The user asked to implement; the plan's open choices were taken as recommended: **Auto appearance by default** (follows the device; Light/Dark/Auto in the menu, the top-bar button still switches straight to light or dark), **brand green `#0b6e4f` kept**, **home shows the top 12 problems** with "Show all".

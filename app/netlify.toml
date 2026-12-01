@@ -20,3 +20,14 @@
     Cache-Control = "public, max-age=0, must-revalidate"
     # Googlebot may fetch the data (the pages need it to render), but the raw JSON stays out of results.
     X-Robots-Tag = "noindex"
+[[headers]]
+  # The service worker and manifest must update as soon as a new version is deployed.
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/manifest+json"

@@ -87,7 +87,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* clip, not hidden: nothing may ever make the page wider than the screen. On phones a wider page makes Chrome
    zoom out, which stretches the layout viewport and pushes the fixed tab bar below the screen edge. */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+/* No blue flash or text selection when tapping controls on phones; keyboard focus rings stay (:focus-visible). */
+a, button, summary, label, select, input, textarea, [role="button"], [role="radio"] { -webkit-tap-highlight-color: transparent; }
+button, summary, .chip, .example-chip, .bottomnav, .topnav, .seg, .opt, .year-jump, .install-banner { -webkit-user-select: none; user-select: none; }
+:focus:not(:focus-visible) { outline: none; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 var(--fs-base)/1.5 var(--font); letter-spacing: -0.005em;
@@ -199,6 +203,26 @@ button:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed;
 
 .footer { margin-top: 24px; border-top: 1px solid var(--rule); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 20px; padding-bottom: 28px; font-size: var(--fs-sm); }
+
+/* ---------- install banner (components/InstallBanner.tsx): phones and tablets only ---------- */
+.install-banner { background: var(--surface); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
+.install-inner { display: flex; align-items: center; gap: 10px; max-width: var(--max); margin: 0 auto; padding: 8px 8px 8px 12px; }
+.install-icon { flex: none; width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px var(--rule); }
+.install-text { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; font-size: var(--fs-sm); line-height: 1.3; color: var(--ink-2); }
+.install-text strong { color: var(--ink); font-weight: 600; }
+.install-help { display: block; color: var(--ink); }
+.install-help strong { white-space: nowrap; }
+/* Phones: title only, so the banner stays one slim row; tablets also get the short explanation. */
+.install-sub { display: none; }
+@media (min-width: 600px) { .install-sub { display: inline; } }
+.install-share { vertical-align: -2px; color: var(--accent); }
+.install-btn { flex: none; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+.install-btn:active { transform: scale(0.97); }
+.install-close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; }
+.install-close:hover { background: var(--fill); color: var(--ink); }
+/* The banner already pads for the notch, so the top bar under it does not need to. */
+.install-banner + .topbar { padding-top: 0; }
+@media (min-width: 1367px) { .install-banner { display: none; } }
 
 /* ---------- states ---------- */
 .skeleton { padding-top: 8px; min-height: 100vh; } /* at least a screen tall, so the page never becomes unscrollable while loading (Android Chrome would re-show its address bar and shift the bottom nav) */

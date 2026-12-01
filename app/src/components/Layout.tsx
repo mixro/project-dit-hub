@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { Link, useLocation } from "../lib/router";
 import { compareStore, useCompare } from "../lib/compare";
 import { track } from "../lib/analytics";
+import { InstallBanner } from "./InstallBanner";
 import { setAppearance, setTheme, useAppearance, useTheme, type Appearance } from "../lib/theme";
 
 const NAV = [
@@ -76,6 +77,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <InstallBanner />
       <header className={`topbar${scrolled ? " scrolled" : ""}`}>
         <div className="wrap topbar-inner">
           <Link to="/" className="brand" aria-label="INSTiWISE home">

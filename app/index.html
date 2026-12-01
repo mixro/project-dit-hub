@@ -25,7 +25,13 @@
       })();
     </script>
     <link rel="icon" href="/logo.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- Installable app (phones and tablets): manifest, icons, and how it looks when opened from the home screen. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="INSTiWISE" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <!-- Social previews (Open Graph: WhatsApp, Facebook, LinkedIn, Telegram). %SITE_URL% is filled in at build time (vite.config.ts). -->
     <meta property="og:type" content="website" />

@@ -16,6 +16,8 @@ Stack: React 19, Vite, TypeScript (strict). Runtime dependencies: react and reac
 
 - Look: calm, Apple-style (`docs/design/UI_REFRESH_PLAN.md`). Light: page `#F5F5F7`, white surfaces with soft shadows (no borders), ink `#1D1D1F`, meta grey `#6E6E73`; `--ink-3` only for icons and placeholders (fails AA for text). Accent PCB green `#0B6E4F` for actions and selection only; solder yellow `#F3D35B` for search highlights only. Use the CSS variables; never hard-code colours.
 - Patterns: inset grouped lists (`.glist`, `.glink` + `Chevron`) instead of underlined link lists; pill buttons (`.btn`, `.btn-secondary`); chips; segmented control (`.seg`); cards (`.card`).
+- **Install banner / web app**: `lib/install.ts` (state, imported first in `main.tsx`), `components/InstallBanner.tsx`, `public/manifest.webmanifest`, `public/sw.js`. Phones and tablets only. Do not cache `/data/` in the service worker without a recorded decision.
+- **No tap highlight**: keep `-webkit-tap-highlight-color: transparent` and `:focus:not(:focus-visible)`; never remove `:focus-visible` rings.
 - **Never let anything make the page wider than the screen**: on phones that makes Chrome zoom out and the fixed tab bar drops below the screen. Rows that hold text plus counts or icons must wrap (`min-width: 0`, stacked text); long words in text wrap. Check `document.body.scrollWidth` stays 390 at 390 px.
 - System font stack only (no font downloads). Type scale in `:root`.
 - Mobile first. Phones get a bottom tab bar, bottom-sheet filters and stacked compare; ≥900 px gets a top nav and sidebar filters.
