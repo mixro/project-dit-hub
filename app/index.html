@@ -12,14 +12,16 @@
     <!-- Canonical Link Tag: rewritten per route at build time (vite.config.ts) and on navigation (src/lib/seo.ts). -->
     <link rel="canonical" href="https://instiwise.micepdev.com/" />
 
-    <!-- Apply the saved theme before first paint, so light-mode users never see a dark flash. Key matches src/lib/theme.ts. -->
+    <!-- Apply the appearance before first paint, so nobody sees a flash of the wrong theme.
+         Saved "light" or "dark" wins; otherwise (Auto) follow the device. Key matches src/lib/theme.ts. -->
     <script>
       (function () {
         var t; try { t = localStorage.getItem("hub.theme.v1"); } catch (e) {}
-        if (t === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#FBFBF9");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
+        document.documentElement.setAttribute("data-theme", t);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#F5F5F7" : "#10161D");
       })();
     </script>
     <link rel="icon" href="/logo.png" type="image/png" />

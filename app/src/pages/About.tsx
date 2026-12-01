@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useCore, useDocumentTitle } from "../lib/core";
 import { clearEvents, eventCount, exportEvents } from "../lib/analytics";
+import { Chevron } from "../components/Chevron";
 
 export default function About() {
   useDocumentTitle("About this data");
@@ -22,12 +23,26 @@ export default function About() {
       <p>This is a testing version built to learn how students search for project ideas. It is not an official record and it does not approve or reject projects.</p>
 
       <h2>Sources</h2>
-      <ul className="sources">
+      <p className="muted">{core.sources.length} lists, {core.projects.length.toLocaleString("en-US")} projects. Open a list to read its notes.</p>
+      <ul className="glist sources">
         {core.sources.map((s) => (
           <li key={s.id}>
-            <strong>{s.academicYear ?? "Year not recorded"}</strong>: {s.documentName}, {s.projectCount} projects.
-            {s.institutionId === "unconfirmed" && <span className="flag"> Institution not confirmed: the header does not name DIT.</span>}
-            <span className="muted small"> {s.notes}</span>
+            <details>
+              <summary>
+                <span className="source-main">
+                  <span className="source-name">{s.documentName}</span>
+                  <span className="source-meta">
+                    <span>{s.academicYear ?? "Year not recorded"}</span> · <span>{s.projectCount.toLocaleString("en-US")} projects</span>
+                    {s.institutionId === "unconfirmed" && <> · <span className="inst-flag">Unconfirmed</span></>}
+                  </span>
+                </span>
+                <Chevron down />
+              </summary>
+              <div className="source-notes">
+                {s.institutionId === "unconfirmed" && <p className="flag">Institution not confirmed: the header does not name DIT.</p>}
+                <p>{s.notes}</p>
+              </div>
+            </details>
           </li>
         ))}
       </ul>

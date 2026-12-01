@@ -1,4 +1,7 @@
-# Force redirect default Netlify subdomain to primary domain (keep for at least 180 days after the move)
+# The old address (instiwise-project-hub.netlify.app) is now owned by a separate redirect-only site:
+# https://github.com/mixro/dit-project-hub-redirect. This rule stays as a safety net: it only matches
+# that host, so it does nothing once the redirect site owns the name, and it prevents duplicate
+# copies if this site ever answers on the old host again (e.g. during the Netlify name swap).
 https://instiwise-project-hub.netlify.app/* https://instiwise.micepdev.com/:splat 301!
 
 # Fixed routes: each has its own built HTML file with its own title, description and canonical (vite.config.ts).

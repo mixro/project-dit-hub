@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { SearchBox } from "../components/SearchBox";
 import { HeroCircuit } from "../components/HeroCircuit";
 import { useCore, useDocumentTitle } from "../lib/core";
@@ -21,6 +21,11 @@ export default function Home() {
     () => core.problems.filter((p) => p.projectCount > 0).sort((a, b) => b.projectCount - a.projectCount || a.title.localeCompare(b.title)),
     [core.problems],
   );
+
+  // The 12 most-worked-on problems first; every other problem is one tap away (nothing is hidden for good).
+  const FIRST = 12;
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? problems : problems.slice(0, FIRST);
 
   const go = (q: string) => {
     if (!q) return navigate("/projects");
@@ -75,7 +80,7 @@ export default function Home() {
         <h2 id="index-h">Problems students have worked on</h2>
         <p className="muted">Most projects first. Open one to see how solutions changed over the years.</p>
         <ul className="problem-grid">
-          {problems.map((p) => (
+          {shown.map((p) => (
             <li key={p.id}>
               <Link to={`/problems/${p.id}`} className="problem-card" onClick={() => track("problem_opened", { id: p.id, from: "home-index" })}>
                 <span className="problem-card-title">{p.title}</span>
@@ -84,12 +89,20 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        {problems.length > FIRST && (
+          <div className="index-more">
+            <button className="btn-secondary" aria-expanded={showAll} onClick={() => { setShowAll(!showAll); track("filter_used", { filter: "home-problems", value: showAll ? "fewer" : "all" }); }}>
+              {showAll ? "Show fewer problems" : `Show all ${problems.length} problems`}
+            </button>
+          </div>
+        )}
       </section>
 
       {unconfirmed > 0 && (
-        <p className="notice">
-          {unconfirmed} of {core.sources.length} source lists do not name DIT, so their projects are marked “Unconfirmed”. Some come from other institutions.{" "}
-          <Link to="/about">Read about the data</Link>
+        <p className="notice" role="note">
+          <span className="notice-icon" aria-hidden="true">i</span>
+          <span>{unconfirmed} of {core.sources.length} source lists do not name DIT, so their projects are marked “Unconfirmed”. Some come from other institutions.{" "}
+          <Link to="/about">Read about the data</Link></span>
         </p>
       )}
     </div>
