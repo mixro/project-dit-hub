@@ -4,7 +4,10 @@ import { Link } from "../lib/router";
 import { decisionLabel } from "../components/Decision";
 import type { Decision } from "../data/types";
 
-interface Bar { id: string; label: string; value: number; to?: string }
+interface Bar { id: string; label: string; value: number; to?: string; tone?: string }
+
+// Same status colours as the decision badges in lists.
+const TONE: Record<Decision, string> = { accepted: "ok", "accepted-conditional": "warn", pending: "warn", rejected: "bad", "not-presented": "neutral", unknown: "neutral" };
 
 function Bars({ items, unit = "projects" }: { items: Bar[]; unit?: string }) {
   const max = Math.max(1, ...items.map((i) => i.value));
@@ -13,7 +16,7 @@ function Bars({ items, unit = "projects" }: { items: Bar[]; unit?: string }) {
       {items.map((i) => (
         <li key={i.id}>
           <span className="bar-label">{i.to ? <Link to={i.to}>{i.label}</Link> : i.label}</span>
-          <span className="bar-track" aria-hidden="true"><span className="bar-fill" style={{ width: `${(i.value / max) * 100}%` }} /></span>
+          <span className="bar-track" aria-hidden="true"><span className={`bar-fill${i.tone ? ` tone-bg-${i.tone}` : ""}`} style={{ width: `${(i.value / max) * 100}%` }} /></span>
           <span className="bar-value">{i.value}<span className="visually-hidden"> {unit}</span></span>
         </li>
       ))}
@@ -39,6 +42,9 @@ export default function Insights() {
     const recent = dated.filter((p) => p.year === latest);
     const older = dated.filter((p) => p.year < latest);
     const share = (set: typeof ps, id: string) => set.filter((p) => p.problemIds.includes(id)).length / Math.max(1, set.length);
+    // Decisions: the most recent year where at least one decision is recorded (the newest lists often have none yet).
+    const decidedYears = [...new Set(dated.filter((p) => p.decision !== "unknown").map((p) => p.year))].sort((a, b) => b - a);
+    const decisionYear = decidedYears[0] ?? latest;
     const rising = core.problems
       .filter((p) => p.projectCount >= 5)
       .map((p) => ({ p, delta: share(recent, p.id) - share(older, p.id) }))
@@ -48,7 +54,8 @@ export default function Insights() {
       byYear: count(dated.map((p) => p.year)).sort((a, b) => a[0] - b[0]),
       problems: count(ps.flatMap((p) => p.problemIds)).slice(0, 10),
       tech: count(ps.flatMap((p) => p.technologyIds)).slice(0, 10),
-      decisions: count(recent.map((p) => p.decision)),
+      decisionYear,
+      decisions: count(dated.filter((p) => p.year === decisionYear).map((p) => p.decision)),
       recentTotal: recent.length,
       rising: rising.slice(0, 5),
       falling: rising.slice(-5).reverse(),
@@ -60,7 +67,7 @@ export default function Insights() {
   return (
     <div className="insights-page">
       <h1>Insights</h1>
-      <p className="lead">What past students worked on, calculated from all {core.projects.length} projects.</p>
+      <p className="lead">What past students worked on, calculated from all {core.projects.length.toLocaleString("en-US")} projects.</p>
 
       <div className="insight-grid">
         <section>
@@ -70,9 +77,9 @@ export default function Insights() {
         </section>
 
         <section>
-          <h2>Decisions in {data.latest}</h2>
-          <Bars items={data.decisions.map(([d, n]) => ({ id: d, label: decisionLabel(d as Decision), value: n, to: `/projects?year=${data.latest}&decision=${d}` }))} />
-          <p className="muted small">“Not recorded” is mostly second proposals whose outcome the document does not state.</p>
+          <h2>Decisions in {data.decisionYear}</h2>
+          <Bars items={data.decisions.map(([d, n]) => ({ id: d, label: decisionLabel(d as Decision), value: n, tone: TONE[d as Decision], to: `/projects?year=${data.decisionYear}&decision=${d}` }))} />
+          <p className="muted small">{data.decisionYear !== data.latest ? `Latest year with recorded decisions; the ${data.latest} lists do not state decisions yet. ` : ""}“Not recorded” is mostly second proposals whose outcome the document does not state.</p>
         </section>
 
         <section>
@@ -87,9 +94,9 @@ export default function Insights() {
 
         <section>
           <h2>Growing in {data.latest}</h2>
-          <p className="muted small">Change in share of projects compared with earlier years.</p>
+          <p className="muted small">Change in share of projects compared with earlier years (pts = percentage points).</p>
           <ul className="plain trend">
-            {data.rising.map(({ p, delta }) => <li key={p.id}><Link to={`/problems/${p.id}`}>{p.title}</Link> <span className="up">{pct(delta)}</span></li>)}
+            {data.rising.map(({ p, delta }) => <li key={p.id}><Link to={`/problems/${p.id}`} className="trend-link"><span>{p.title}</span> <span className="up">{pct(delta)}</span></Link></li>)}
           </ul>
         </section>
 
@@ -97,7 +104,7 @@ export default function Insights() {
           <h2>Less common in {data.latest}</h2>
           <p className="muted small">Fewer recent projects can mean room for new work.</p>
           <ul className="plain trend">
-            {data.falling.map(({ p, delta }) => <li key={p.id}><Link to={`/problems/${p.id}`}>{p.title}</Link> <span className="down">{pct(delta)}</span></li>)}
+            {data.falling.map(({ p, delta }) => <li key={p.id}><Link to={`/problems/${p.id}`} className="trend-link"><span>{p.title}</span> <span className="down">{pct(delta)}</span></Link></li>)}
           </ul>
         </section>
       </div>

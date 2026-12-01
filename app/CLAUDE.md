@@ -10,11 +10,13 @@ Stack: React 19, Vite, TypeScript (strict). Runtime dependencies: react and reac
 - `src/lib/compare.ts`: compare selection (max 3), localStorage-backed store.
 - `src/lib/analytics.ts`: on-device event log for student testing. Event names follow spec section 28. Add a `track()` call for any new user action worth studying.
 - `src/pages/*`: lazy-loaded except Home. `src/components/*`: shared UI.
-- `src/styles.css`: single stylesheet with tokens. Dark is the default; light tokens apply when `<html data-theme="light">`. `src/lib/theme.ts` switches it (top-bar button, saved as `hub.theme.v1`); the inline script in `index.html` applies the saved theme before first paint. New colours need both a light and a dark value.
+- `src/styles.css`: single stylesheet with tokens. `<html data-theme>` holds the theme on screen ("light" | "dark"). Appearance is Light, Dark or **Auto (default, follows the device)**: `src/lib/theme.ts` (menu control + top-bar button; saved as `hub.theme.v1`, absent = Auto); the inline script in `index.html` applies it before first paint. New colours need both a light and a dark value.
 
 ## Design system
 
-- Colours: paper `#FBFBF9`, ink `#172130`, accent PCB green `#0B6E4F` (all actions), solder yellow `#F3D35B` (search highlights only). Use the CSS variables; never hard-code colours.
+- Look: calm, Apple-style (`docs/design/UI_REFRESH_PLAN.md`). Light: page `#F5F5F7`, white surfaces with soft shadows (no borders), ink `#1D1D1F`, meta grey `#6E6E73`; `--ink-3` only for icons and placeholders (fails AA for text). Accent PCB green `#0B6E4F` for actions and selection only; solder yellow `#F3D35B` for search highlights only. Use the CSS variables; never hard-code colours.
+- Patterns: inset grouped lists (`.glist`, `.glink` + `Chevron`) instead of underlined link lists; pill buttons (`.btn`, `.btn-secondary`); chips; segmented control (`.seg`); cards (`.card`).
+- **Never let anything make the page wider than the screen**: on phones that makes Chrome zoom out and the fixed tab bar drops below the screen. Rows that hold text plus counts or icons must wrap (`min-width: 0`, stacked text); long words in text wrap. Check `document.body.scrollWidth` stays 390 at 390 px.
 - System font stack only (no font downloads). Type scale in `:root`.
 - Mobile first. Phones get a bottom tab bar, bottom-sheet filters and stacked compare; ≥900 px gets a top nav and sidebar filters.
 - Tap targets ≥ 44 px. Decision status is always icon + text, never colour alone. Respect `prefers-reduced-motion`.

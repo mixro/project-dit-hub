@@ -2,6 +2,8 @@ import { useEffect, useMemo } from "react";
 import { projectService } from "../data/projectService";
 import { useResource } from "../data/useResource";
 import { DecisionBadge } from "../components/Decision";
+import { ProgrammeBadge } from "../components/ProgrammeBadge";
+import { Chevron } from "../components/Chevron";
 import { ErrorPanel, PageSkeleton } from "../components/States";
 import { useCore, useDocumentTitle } from "../lib/core";
 import { Link } from "../lib/router";
@@ -29,16 +31,19 @@ export default function ProblemDetail({ id }: { id: string }) {
   if (state.status === "error") return <ErrorPanel error={state.error} onRetry={retry} />;
   const { problem, projects } = state.data;
 
+  const yearsWithData = byYear.filter(([y]) => /^\d+$/.test(y)).map(([y]) => y);
+  const anchor = (y: string) => `y-${y.replace(/\W+/g, "-").toLowerCase()}`;
+
   return (
-    <article className="detail">
-      <Link to="/problems" className="back">All problems</Link>
+    <article className="detail detail-problem">
+      <Link to="/problems" className="back">Problems</Link>
       <h1>{problem.title}</h1>
       <p className="lead">{problem.description}</p>
 
-      <dl className="facts">
-        <div><dt>Projects</dt><dd>{problem.projectCount}</dd></div>
-        <div><dt>Years</dt><dd>{byYear.map(([y]) => y).join(", ")}</dd></div>
-        <div><dt>Areas</dt><dd>{problem.categoryIds.map((c) => core.label("categories", c)).join(", ")}</dd></div>
+      <dl className="stats">
+        <div><dt>Projects</dt><dd>{problem.projectCount.toLocaleString("en-US")}</dd></div>
+        <div><dt>Years</dt><dd>{yearsWithData.length}</dd><span className="stat-note">{yearsWithData.length ? `${yearsWithData[0]}–${yearsWithData[yearsWithData.length - 1]}` : "Not recorded"}{byYear.some(([y]) => !/^\d+$/.test(y)) ? ", some not recorded" : ""}</span></div>
+        <div><dt>Areas</dt><dd>{problem.categoryIds.length}</dd><span className="stat-note">{problem.categoryIds.map((c) => core.label("categories", c)).join(", ")}</span></div>
       </dl>
 
       {problem.topTechnologyIds.length > 0 && (
@@ -53,23 +58,36 @@ export default function ProblemDetail({ id }: { id: string }) {
       )}
 
       <section>
-        <h2>How students have approached it</h2>
+        <div className="section-head">
+          <h2>How students have approached it</h2>
+          <Link className="btn-secondary btn-small" to={`/projects?problem=${problem.id}`}>Filter and compare these {projects.length.toLocaleString("en-US")} projects</Link>
+        </div>
         <p className="muted">Oldest first. Look for what each project added, and what is still missing.</p>
-        <ol className="timeline">
-          {byYear.map(([year, ps]) => (
-            <li key={year}>
-              <h3>{year}</h3>
-              <ul className="plain">
-                {ps.map((p) => (
-                  <li key={p.id}>
-                    <Link to={`/projects/${p.id}`}>{p.title}</Link> <DecisionBadge decision={p.decision} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <Link className="btn-outline" to={`/projects?problem=${problem.id}`}>Filter and compare these {projects.length} projects</Link>
+        {byYear.length > 1 && (
+          <nav className="year-jump" aria-label="Jump to year">
+            {byYear.map(([year, ps]) => (
+              <a key={year} href={`#${anchor(year)}`}>{/^\d+$/.test(year) ? year : "Not recorded"} <span className="count">{ps.length}</span></a>
+            ))}
+          </nav>
+        )}
+        {byYear.map(([year, ps]) => (
+          <div key={year} className="year-group" id={anchor(year)}>
+            <h3 className="year-head">{year} <span className="muted">· {ps.length} {ps.length === 1 ? "project" : "projects"}</span></h3>
+            <ul className="glist glinks">
+              {ps.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/projects/${p.id}`} className="glink">
+                    <span className="glink-body">
+                      <span className="glink-title">{p.title}</span>
+                      <span className="glink-meta"><ProgrammeBadge project={p} /> <DecisionBadge decision={p.decision} /></span>
+                    </span>
+                    <Chevron />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     </article>
   );

@@ -39,7 +39,7 @@ export default function Problems() {
     <div className="problems-page">
       <h1>Engineering problems</h1>
       <p className="lead">Start from a real problem, then see how past students tried to solve it.</p>
-      <input className="input" type="search" placeholder="Filter problems, e.g. water, fault, farm" value={filter}
+      <input className="input input-search" type="search" placeholder="Filter problems, e.g. water, fault, farm" value={filter}
         onChange={(e) => setFilter(e.target.value)} aria-label="Filter problems" />
 
       {groups.length === 0 && <p className="muted">No problem matches “{filter}”. Try a shorter word.</p>}
@@ -60,8 +60,12 @@ export default function Problems() {
         <details key={g.cat} className="pgroup" open={filtering || isOpen(g.cat)}
           onToggle={(e) => { if (!filtering && e.currentTarget.open !== isOpen(g.cat)) toggle(g.cat); }}>
           <summary>
-            <h2>{g.label}</h2>
-            <span className="pgroup-meta">{g.problems.length} {g.problems.length === 1 ? "problem" : "problems"} · {g.projects} projects</span>
+            {/* Title and counts stack, so a long area name can never push the row wider than a phone screen
+                (that overflow made mobile Chrome zoom out and push the bottom tab bar down on this page). */}
+            <div className="pgroup-text">
+              <h2>{g.label}</h2>
+              <span className="pgroup-meta">{g.problems.length} {g.problems.length === 1 ? "problem" : "problems"} · {g.projects.toLocaleString("en-US")} projects</span>
+            </div>
             <svg className="chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6Z" fill="currentColor" /></svg>
           </summary>
           <ul className="plist">
@@ -70,11 +74,14 @@ export default function Problems() {
                 <Link to={`/problems/${p.id}`} onClick={() => track("problem_opened", { id: p.id, from: "problems" })}>
                   <span className="plist-title">{p.title}</span>
                   <span className="plist-count">{p.projectCount} projects</span>
-                  <span className="spark" aria-label={`Projects per year: ${years.map((y) => `${y}: ${p.projectCountByYear[y] ?? 0}`).join(", ")}`}>
-                    {years.map((y) => {
-                      const n = p.projectCountByYear[y] ?? 0;
-                      return <span key={y} style={{ height: `${Math.min(100, 12 + n * 9)}%` }} className={n ? "" : "zero"} title={`${y}: ${n}`} />;
-                    })}
+                  <span className="spark-wrap" role="img" aria-label={`Projects per year: ${years.map((y) => `${y}: ${p.projectCountByYear[y] ?? 0}`).join(", ")}`}>
+                    <span className="spark" aria-hidden="true">
+                      {years.map((y) => {
+                        const n = p.projectCountByYear[y] ?? 0;
+                        return <span key={y} style={{ height: `${Math.min(100, 12 + n * 9)}%` }} className={n ? "" : "zero"} title={`${y}: ${n}`} />;
+                      })}
+                    </span>
+                    <span className="spark-axis" aria-hidden="true"><span>{years[0]}</span><span>{years[years.length - 1]}</span></span>
                   </span>
                 </Link>
               </li>

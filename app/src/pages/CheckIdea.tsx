@@ -8,8 +8,8 @@ import { ErrorPanel } from "../components/States";
 import { useCore, useDocumentTitle } from "../lib/core";
 import { Link } from "../lib/router";
 import { track } from "../lib/analytics";
-import { InstitutionBadge } from "../components/InstitutionBadge";
 import { yearText } from "../lib/format";
+import { Chevron } from "../components/Chevron";
 
 const KEY = "hub.idea.v1";
 const BAND = { "closely-related": "Closely related", related: "Related", "loosely-related": "Loosely related" } as const;
@@ -48,6 +48,7 @@ export default function CheckIdea() {
 
       <form onSubmit={run} className="idea-form">
         <label htmlFor="idea" className="label">Your idea</label>
+        <div className="field-card">
         <textarea
           id="idea"
           rows={4}
@@ -55,30 +56,42 @@ export default function CheckIdea() {
           onChange={(e) => setIdea(e.target.value)}
           placeholder="Example: A solar-powered pump that waters crops automatically when soil moisture is low, for small farms in Morogoro."
         />
+        </div>
         <p className="hint">Mention the problem, who it is for, and the main technology. More detail gives better matches.</p>
-        <button className="btn" type="submit" disabled={tooShort || busy}>{busy ? "Checking…" : "Check my idea"}</button>
+        <button className="btn btn-wide" type="submit" disabled={tooShort || busy}>{busy ? "Checking…" : "Check my idea"}</button>
+        {tooShort && idea.trim() !== "" && <p className="hint">Write at least 3 words.</p>}
       </form>
 
       {error && <ErrorPanel error={error} />}
 
       {result && (
         <section className="idea-results" aria-live="polite">
-          <p className="summary">{result.summary}</p>
+          <p className="summary">
+            <span className="summary-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.2 4.2 1.4-1.4-4.2-4.2A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor" /></svg>
+            </span>
+            <span>{result.summary}</span>
+          </p>
           {result.matches.length > 0 && (
             <>
-              <ul className="similar">
+              <ul className="glist glinks">
                 {result.matches.map((m) => (
                   <li key={m.project.id}>
-                    <span className={`band band-${m.band}`}>{BAND[m.band]}</span>
-                    <Link to={`/projects/${m.project.id}`}>{m.project.title}</Link>
-                    <span className="similar-meta"><ProgrammeBadge project={m.project} /> {yearText(m.project)}, <DecisionBadge decision={m.project.decision} /></span>
-                    <span className="why">
-                      Why: {[
-                        m.sharedProblemIds.length ? `same problem (${m.sharedProblemIds.map((x) => core.problemById.get(x)?.title ?? x).join(", ")})` : "",
-                        m.sharedTerms.length ? `shared words “${m.sharedTerms.slice(0, 3).join("”, “")}”` : "",
-                        m.sharedTechnologyIds.length ? m.sharedTechnologyIds.map((x) => core.label("technologies", x)).join(", ") : "",
-                      ].filter(Boolean).join("; ")}
-                    </span>
+                    <Link to={`/projects/${m.project.id}`} className="glink">
+                      <span className="glink-body">
+                        <span className={`band band-${m.band}`}>{BAND[m.band]}</span>
+                        <span className="glink-title">{m.project.title}</span>
+                        <span className="glink-meta"><ProgrammeBadge project={m.project} /> <span>{yearText(m.project)}</span> <DecisionBadge decision={m.project.decision} /></span>
+                        <span className="why">
+                          Why: {[
+                            m.sharedProblemIds.length ? `same problem (${m.sharedProblemIds.map((x) => core.problemById.get(x)?.title ?? x).join(", ")})` : "",
+                            m.sharedTerms.length ? `shared words “${m.sharedTerms.slice(0, 3).join("”, “")}”` : "",
+                            m.sharedTechnologyIds.length ? m.sharedTechnologyIds.map((x) => core.label("technologies", x)).join(", ") : "",
+                          ].filter(Boolean).join("; ")}
+                        </span>
+                      </span>
+                      <Chevron />
+                    </Link>
                   </li>
                 ))}
               </ul>

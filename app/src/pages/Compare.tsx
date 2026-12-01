@@ -3,6 +3,7 @@ import { projectService } from "../data/projectService";
 import { useResource } from "../data/useResource";
 import type { Project } from "../data/types";
 import { DecisionBadge } from "../components/Decision";
+import { InstitutionBadge } from "../components/InstitutionBadge";
 import { Empty, ErrorPanel, PageSkeleton } from "../components/States";
 import { useCore, useDocumentTitle } from "../lib/core";
 import { Link, useLocation, navigate } from "../lib/router";
@@ -46,6 +47,8 @@ function CompareTable({ projects }: { projects: Project[] }) {
   const sharedTech = shared((p) => p.technologyIds);
 
   const rows: { label: string; render: (p: Project) => ReactNode }[] = [
+    { label: "Programme", render: (p) => <>{core.programmeById.get(p.programmeId)?.label ?? "Not identified"}{p.programmeProvenance === "inferred-from-title" && <span className="muted"> (estimated)</span>}</> },
+    { label: "Institution", render: (p) => (p.institutionId === "unconfirmed" ? <InstitutionBadge project={p} /> : core.label("institutions", p.institutionId)) },
     { label: "Year", render: (p) => p.academicYear ?? "Not recorded" },
     { label: "Decision", render: (p) => <DecisionBadge decision={p.decision} /> },
     { label: "Problem", render: (p) => <TagCell ids={p.problemIds} shared={sharedProblems} name={(id) => core.problemById.get(id)?.title ?? id} /> },
@@ -93,8 +96,8 @@ function CompareTable({ projects }: { projects: Project[] }) {
               <th scope="col"><span className="visually-hidden">Attribute</span></th>
               {projects.map((p) => (
                 <th key={p.id} scope="col">
-                  <Link to={`/projects/${p.id}`}>{p.title}</Link>
-                  <button className="btn-text small" onClick={() => remove(p.id)}>Remove</button>
+                  <Link to={`/projects/${p.id}`} className="compare-title" title={p.title}>{p.title}</Link>
+                  <button className="btn-text small" onClick={() => remove(p.id)} aria-label={`Remove ${p.title} from compare`}>Remove</button>
                 </th>
               ))}
             </tr>

@@ -31,6 +31,9 @@ Status key: ✅ done · 🔜 next · 💭 later · ❓ waiting on a decision
 - ❓ Confirm "Project Titles 2019–2023" (300 titles) is a record of real past projects, not a themed idea list
 - 🔜 Rules for software titles: COE 64% and unassigned 55% unclassified (UDSM, ICT, COE lists)
 
+- ✅ 2026-12-02: Apple-style UI refresh and better light mode (`docs/design/UI_REFRESH_PLAN.md`); Auto theme by default; phone tab bar no longer drops on the Problems page
+- 🔜 Fix "Other titles from the same student" for the supervisor-grouped MUST 2026/27 list (pipeline linking rows that are not one student; one project showed 21)
+
 ## Phase 2: Student testing 🔜
 - 🔜 Deploy to Netlify (base directory `app`) at https://instiwise.micepdev.com/. The address lives in `app/.env.production`, `public/robots.txt`, `public/sitemap.xml` and `index.html` (canonical link, JSON-LD); update all of them if the domain changes
 - ✅ Search-engine indexing fixes: per-route canonical/description, static HTML per fixed route, real 404s, `noindex` on `/data/*` (decision 2026-11-28). The site address also lives in `app/src/lib/seo.ts` (fallback) and the `SITE_URL` used by `vite.config.ts`
