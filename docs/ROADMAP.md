@@ -38,6 +38,7 @@ Status key: ✅ done · 🔜 next · 💭 later · ❓ waiting on a decision
 ## Phase 2: Student testing 🔜
 - 🔜 Deploy to Netlify (base directory `app`) at https://instiwise.micepdev.com/. The address lives in `app/.env.production`, `public/robots.txt`, `public/sitemap.xml` and `index.html` (canonical link, JSON-LD); update all of them if the domain changes
 - ✅ Search-engine indexing fixes: per-route canonical/description, static HTML per fixed route, real 404s, `noindex` on `/data/*` (decision 2026-11-28). The site address also lives in `app/src/lib/seo.ts` (fallback) and the `SITE_URL` used by `vite.config.ts`
+- ✅ App's own Netlify name `instiwise-projects.netlify.app` 301s to the real domain (2026-12-07)
 - ✅ Old address split out: `instiwise-project-hub.netlify.app` is served by the redirect-only repo `mixro/dit-project-hub-redirect` (decision 2026-11-29). 🔜 Netlify site-name swap (steps in that repo's README)
 - ✅ Animated circuit board behind the home hero (decision 2026-11-28)
 - 💭 Static pages for each problem (`/problems/:id`) and add them to the sitemap
