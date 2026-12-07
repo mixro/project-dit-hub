@@ -4,6 +4,10 @@
 # copies if this site ever answers on the old host again (e.g. during the Netlify name swap).
 https://instiwise-project-hub.netlify.app/* https://instiwise.micepdev.com/:splat 301!
 
+# This app's own Netlify name (instiwise-projects.netlify.app) must never serve a second copy of the
+# site: send every path (query kept) to the real domain so Google only sees instiwise.micepdev.com.
+https://instiwise-projects.netlify.app/* https://instiwise.micepdev.com/:splat 301!
+
 # Fixed routes: each has its own built HTML file with its own title, description and canonical (vite.config.ts).
 /projects   /projects.html   200
 /problems   /problems.html   200
