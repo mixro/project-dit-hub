@@ -873,6 +873,59 @@
         "remarks": "Comments / Remarks"
       },
       "notes": "Headed 'Mbeya University of Science and Technology, College of Engineering and Technology, Department of Civil Engineering, Bachelor Degree (NTA Level 8 / UQF 8) 4th year final projects, compilation of project titles and presentation review remarks', with Water, Construction Management, Highway & Transportation and Structural panels. Not DIT, so shown as institution not confirmed. No names or registration numbers. This source: Structural Engineering Panel, academic year 2025/2026 semester I, presentation 1 (table 4). The remarks column is empty (dashes)."
+    },
+    {
+      "id": "ee-beng23-title-defense-2027",
+      "file": "BENG23_EE_Project_Titles_2027.docx",
+      "layout": "title-defense-v1",
+      "institutionId": "dit",
+      "departmentId": "electrical",
+      "programmeId": "electrical-engineering",
+      "programmeProvenance": "recorded",
+      "levelId": "beng",
+      "level": "Bachelor of Engineering",
+      "cohort": "BENG 23 EE",
+      "academicYear": "2026/2027",
+      "year": 2027,
+      "yearProvenance": "inferred",
+      "event": "title-defense",
+      "eventDate": null,
+      "columns": {
+        "serial": "S/N",
+        "regNo": "REG. NO.",
+        "name": "NAMES",
+        "title": "Project title",
+        "remarks": "Remark (Panel members Comments)"
+      },
+      "notes": "Headed 'Project titles 2027, Dar es Salaam Institute of Technology, BENG23EE project conceptualization (EEU08105)'. Panel remarks per title: Accepted, Accepted with conditions, Rejected, Pending, ABS / Not Presented (not presented), Recast (outcome not stated). 'Second title accepted' means the listed title is the accepted one. Remarks that name a replacement title ('Title changed to ...', or a new title alone) leave the listed title's outcome unknown; replacement titles are not published as projects. The supervisors column is never extracted. Academic year 2026/2027 is inferred from the heading 'Project titles 2027' (and, for the ME list, the panel date 3 December 2026); it is not stated."
+    },
+    {
+      "id": "me-beng23-title-panels-2027",
+      "file": "BENG23_ME_Project_Titles_and_Panels_2027.docx",
+      "layout": "title-list-v1",
+      "institutionId": "unconfirmed",
+      "departmentId": "mechanical",
+      "programmeId": "mechanical-engineering",
+      "programmeProvenance": "recorded",
+      "levelId": "beng",
+      "level": "Bachelor of Engineering (from cohort name BENG 23 ME)",
+      "cohort": "BENG 23 ME",
+      "academicYear": "2026/2027",
+      "year": 2027,
+      "yearProvenance": "inferred",
+      "event": "title-defense",
+      "eventDate": "2026-12-03",
+      "defaultDecision": {
+        "value": "unknown",
+        "provenance": "inferred",
+        "reason": "Panel allocation list; no decisions recorded."
+      },
+      "columns": {
+        "serial": "S/N",
+        "name": "STUDENT NAME",
+        "title": "STUDENT TITLE"
+      },
+      "notes": "Headed 'Project titles 2027, Department of Mechanical Engineering, BENG 23 ME: project panels and venues, 3 December 2026', four panel tables. The header does not name DIT, so the institution is shown as not confirmed (the BENG23 EE list of the same year does name DIT). Panel members and venues are never extracted. Rows without a title are skipped. Academic year 2026/2027 is inferred from the heading 'Project titles 2027' (and, for the ME list, the panel date 3 December 2026); it is not stated."
     }
   ],
   "duplicateFiles": [

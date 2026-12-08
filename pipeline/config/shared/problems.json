@@ -103,7 +103,9 @@
         "sand battery",
         "wind solar hybrid",
         "multiple pv",
-        "photovoltaic"
+        "photovoltaic",
+        "sun ?light tracking",
+        "solar power auto tracking"
       ]
     },
     {
@@ -321,7 +323,10 @@
         "\\beggs\\b",
         "ruminants",
         "\\bpet (feeder|trailer)\\b",
-        "plucker"
+        "plucker",
+        "calf",
+        "aquacult",
+        "egg quality"
       ]
     },
     {
@@ -355,7 +360,8 @@
         "fly-bone",
         "from animals",
         "\\bdoves?\\b",
-        "animal crossing"
+        "animal crossing",
+        "fencing for agriculture"
       ]
     },
     {
@@ -491,7 +497,16 @@
         "wine juice",
         "grains? weighing",
         "pellets? making",
-        "vegetables? storage"
+        "vegetables? storage",
+        "fruit collection",
+        "hulling",
+        "destemmer",
+        "chil+i processing",
+        "grains? screening",
+        "decort",
+        "shrimps?",
+        "lime sorting",
+        "crop cooling"
       ]
     },
     {
@@ -576,7 +591,8 @@
         "rural clinics",
         "dialysis",
         "massage",
-        "exoskeleton"
+        "exoskeleton",
+        "elderly"
       ]
     },
     {
@@ -668,7 +684,14 @@
         "child location",
         "road signs",
         "warning signs",
-        "road furniture"
+        "road furniture",
+        "road guidance"
+      ],
+      "excludes": [
+        "ceiling fan",
+        "fan speed",
+        "cane carrier",
+        "conveyor"
       ]
     },
     {
@@ -833,7 +856,11 @@
         "custody management",
         "geofencing",
         "intrusion signature",
-        "\\buavs?\\b"
+        "\\buavs?\\b",
+        "foreign object collection",
+        "inmate",
+        "virtual boundar",
+        "child safety"
       ],
       "excludes": [
         "transformer oil",
@@ -983,7 +1010,8 @@
         "lamp dimmer",
         "cloth(es)? line",
         "load sensing seats",
-        "floor cleaner"
+        "floor cleaner",
+        "fan speed regulat"
       ],
       "excludes": [
         "structural design"
@@ -1009,7 +1037,8 @@
         "food preparation",
         "recipe",
         "spice dispenser",
-        "briquet"
+        "briquet",
+        "liquefied petroleum (gas )?usage"
       ]
     },
     {
@@ -1057,7 +1086,8 @@
         "glass bottles? (breaking|crushing)",
         "(fuel|diesel) production",
         "paper shredding",
-        "can crushing"
+        "can crushing",
+        "water hyacinth"
       ]
     },
     {
@@ -1104,7 +1134,8 @@
         "natural disaster",
         "early warning",
         "weather station",
-        "weather forecast"
+        "weather forecast",
+        "embankment seepage"
       ]
     },
     {
@@ -1231,7 +1262,11 @@
         "food distribution system",
         "order notification system for restaurants",
         "(for|in) manufacturing",
-        "manufacturing (industr|process|plant)"
+        "manufacturing (industr|process|plant)",
+        "metal partic",
+        "control room",
+        "compressed air leak",
+        "star delta"
       ]
     },
     {
@@ -1276,7 +1311,8 @@
         "shopping mall",
         "expiry date",
         "filling station",
-        "food ordering"
+        "food ordering",
+        "menu ordering"
       ]
     },
     {
@@ -1371,7 +1407,8 @@
         "\\bvowlan\\b",
         "dish position",
         "wideband",
-        "\\buwb\\b"
+        "\\buwb\\b",
+        "telecommunication tower"
       ]
     },
     {

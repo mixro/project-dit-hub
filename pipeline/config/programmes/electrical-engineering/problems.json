@@ -86,7 +86,11 @@
         "distribution poles",
         "line construction",
         "transformer lines",
-        "multi- ?fuse"
+        "multi- ?fuse",
+        "drop-?out fuse",
+        "line is[o0]lation",
+        "protection coordination",
+        "auto-?recloser"
       ],
       "excludes": [
         "motor",
@@ -178,7 +182,10 @@
         "ferroresonance",
         "pf stabili",
         "compensation system",
-        "compensator"
+        "compensator",
+        "capacitor bank",
+        "load imbalance",
+        "phase imbalance"
       ]
     },
     {
@@ -334,7 +341,9 @@
         "high-voltage generation",
         "switch mode",
         "wireless energy transfer",
-        "power regulator"
+        "power regulator",
+        "battery (monitoring|health|management|protection)",
+        "\\bbms\\b"
       ]
     },
     {
@@ -395,7 +404,8 @@
         "fault and condition monitoring system for 33kv",
         "faults detection using microcontroller",
         "monitoring and controlling fault",
-        "overheat controller"
+        "overheat controller",
+        "cable joint"
       ]
     },
     {
@@ -442,7 +452,6 @@
         "permanent magnet",
         "predictive maint",
         "sequence detection",
-        "star delta",
         "de-energi[sz]ed motor",
         "bearing heating",
         "self assessment for maint"
@@ -497,7 +506,8 @@
         "voltage stability",
         "substation monitoring",
         "data logging system for [a-z ]*substation",
-        "natural gas power plant"
+        "natural gas power plant",
+        "digital substation"
       ]
     }
   ]

@@ -34,8 +34,10 @@ def parse_remark(remark: str) -> dict:
     conditional = "condition" in r
     # MUST panels write "Approved" alone, or "Approved with/subject to <changes>".
     approved = re.match(r"^a(p)?proved\b", r)
-    if "absent" in r:
+    if "absent" in r or r.rstrip(".") == "abs" or r == "not presented":
         first = "not-presented"
+    elif r.startswith("title changed"):
+        first = "unknown"  # the remark is about a replacement title; the listed one's outcome is not stated
     elif second:
         first = "rejected"
     elif conditional:
@@ -48,8 +50,8 @@ def parse_remark(remark: str) -> dict:
         first = "accepted"
     elif "rejected" in r:
         first = "rejected"
-    elif "pending" in r:
-        first = "pending"
+    elif r.startswith("pending"):
+        first = "pending"  # "<new title> (pending)" is about the replacement, not the listed title
     else:
         first = "unknown"
     return {

@@ -162,7 +162,9 @@
     "SEATBELT": "SEAT BELT",
     "SLEEPING SENSING": "SLEEP SENSING",
     "GHATS": "GHAT ROADS",
-    "ARRESTORS": "ARRESTERS"
+    "ARRESTORS": "ARRESTERS",
+    "BATTTERY": "BATTERY",
+    "CRUSSHING": "CRUSHING"
   },
   "acronyms": {
     "IOT": "IoT",
@@ -430,6 +432,11 @@
     "HYDROPONIC",
     "AUTORECLOSER",
     "hotspot",
-    "website"
+    "website",
+    "subtitle",
+    "interfaced",
+    "intercommunication",
+    "interconnected",
+    "interlock"
   ]
 }

@@ -56,7 +56,12 @@
         "broom handle",
         "nuts? tightening",
         "paper making",
-        "exhaust gas turbine"
+        "exhaust gas turbine",
+        "wire straightening",
+        "sheet.?metal",
+        "circular saw",
+        "thermoforming",
+        "cylinder honing"
       ]
     },
     {
@@ -84,7 +89,9 @@
         "levelling",
         "agricultural machine",
         "small scale farming",
-        "holes? dig(g)?ing"
+        "holes? dig(g)?ing",
+        "spraying robot",
+        "agricultural spraying"
       ]
     },
     {
@@ -134,7 +141,11 @@
         "sand grading|trommel",
         "roof cleaning",
         "drainage cleaner",
-        "dust suppression"
+        "dust suppression",
+        "wall (sanding|smoothing)",
+        "road marking",
+        "bricks? extrusion",
+        "aggregates? separator"
       ]
     },
     {
@@ -157,7 +168,12 @@
         "rolling stocks?",
         "jet engine",
         "engine test",
-        "electric scooter"
+        "electric scooter",
+        "tie rod",
+        "engine stand",
+        "chassis",
+        "used engine oil",
+        "engine oil pur"
       ]
     },
     {
@@ -203,7 +219,15 @@
         "blending machine",
         "mixing machine",
         "cereal grinding",
-        "bott?le filling"
+        "bott?le filling",
+        "rope (knitting|making)",
+        "plate making",
+        "ice cream",
+        "soap bar",
+        "bottles? (sorting|crush|compactor)",
+        "plastic bottles compactor",
+        "batch dispensing",
+        "bone saw"
       ]
     }
   ]
