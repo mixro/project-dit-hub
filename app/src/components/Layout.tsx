@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { Link, useLocation } from "../lib/router";
 import { compareStore, useCompare } from "../lib/compare";
 import { track } from "../lib/analytics";
-import { setTheme, useTheme } from "../lib/theme";
+import { InstallBanner } from "./InstallBanner";
+import { setAppearance, setTheme, useAppearance, useTheme, type Appearance } from "../lib/theme";
 
 const NAV = [
   { to: "/projects", label: "Projects", icon: "M10 4a6 6 0 1 0 3.9 10.6l4.2 4.2 1.4-1.4-4.2-4.2A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" },
@@ -36,7 +37,18 @@ export function Layout({ children }: { children: ReactNode }) {
   const drawer = useRef<HTMLElement>(null);
   const theme = useTheme();
   const nextTheme = theme === "dark" ? "light" : "dark";
+  const appearance = useAppearance();
   const switchTheme = () => { setTheme(nextTheme); track("theme_changed", { to: nextTheme, path }); };
+  const chooseAppearance = (a: Appearance) => { setAppearance(a); track("theme_changed", { to: a, path, from: "menu" }); };
+
+  // The top bar gains a hairline only once the page scrolls, as in Apple apps.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close on any navigation, including Back.
   useEffect(() => { setMenuOpen(false); }, [path]);
@@ -65,7 +77,8 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="topbar">
+      <InstallBanner />
+      <header className={`topbar${scrolled ? " scrolled" : ""}`}>
         <div className="wrap topbar-inner">
           <Link to="/" className="brand" aria-label="INSTiWISE home">
             <img src="/logo.png" alt="" width="34" height="34" />
@@ -110,18 +123,31 @@ export function Layout({ children }: { children: ReactNode }) {
             return <Link key={n.to} to={n.to} className={on ? "active" : ""} aria-current={on ? "page" : undefined}>{n.label}</Link>;
           })}
         </nav>
+        <div className="drawer-section">
+          <span id="appearance-label" className="drawer-label">Appearance</span>
+          <div className="seg" role="radiogroup" aria-labelledby="appearance-label">
+            {(["light", "dark", "auto"] as const).map((a) => (
+              <button key={a} type="button" role="radio" aria-checked={appearance === a} className={appearance === a ? "on" : ""} onClick={() => chooseAppearance(a)}>
+                {a === "auto" ? "Auto" : a === "light" ? "Light" : "Dark"}
+              </button>
+            ))}
+          </div>
+          <p className="drawer-hint">Auto follows your phone or computer setting.</p>
+        </div>
       </aside>
 
       <main id="main" className={`wrap main${showTray ? " has-tray" : ""}`}>{children}</main>
 
-      <footer className="wrap footer">
-        <Link to="/about">About this data and privacy</Link>
-        <span className="muted">Testing version. Not an official approval system.</span>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <Link to="/about">About this data and privacy</Link>
+          <span className="muted">Testing version. Not an official approval system.</span>
+        </div>
       </footer>
 
       {showTray && (
         <div className="tray" role="region" aria-label="Compare selection">
-          <span>{compare.length} selected</span>
+          <span className="tray-count">{compare.length} selected</span>
           <button className="btn-text" onClick={() => compareStore.clear()}>Clear</button>
           <Link to={`/compare?ids=${compare.join(",")}`} className="btn btn-small">
             {compare.length < 2 ? "Add one more to compare" : `Compare ${compare.length}`}

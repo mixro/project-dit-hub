@@ -103,7 +103,7 @@ export default function Projects() {
 
         <section className={`results${pending ? " is-pending" : ""}`} aria-live="polite" aria-busy={pending}>
           <div className="results-bar">
-            <p className="count"><strong>{result.total}</strong> project{result.total === 1 ? "" : "s"}{query.text ? <> for “{query.text}”</> : null}</p>
+            <p className="count"><strong>{result.total.toLocaleString("en-US")}</strong> project{result.total === 1 ? "" : "s"}{query.text ? <> for “{query.text}”</> : null}</p>
             <div className="results-actions">
               <button className="btn-outline filter-btn" onClick={() => setSheet(true)}>
                 Filters{activeChips.length ? ` (${activeChips.length})` : ""}
@@ -145,7 +145,7 @@ export default function Projects() {
               </ul>
               {result.items.length < result.total && (
                 <button className="btn-outline btn-block more" onClick={() => setParams({ show: String(Number(params.get("show") ?? 1) + 1) })}>
-                  Show more ({result.total - result.items.length} left)
+                  Show more ({(result.total - result.items.length).toLocaleString("en-US")} left)
                 </button>
               )}
             </>
